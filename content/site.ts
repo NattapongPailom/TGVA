@@ -404,3 +404,18 @@ export const join = {
     { href: "#wherewefly", label: "EXPLORE THE NETWORK", variant: "line" as const },
   ],
 };
+
+/**
+ * The page for an address the site does not have. It says only that, and
+ * offers the two places a visitor most likely meant to go: the home page, and
+ * the membership form the whole site leads to.
+ */
+export const notFound = {
+  eyebrow: "Error 404",
+  heading: "Page not found",
+  body: "There is no page at this address. The link may be mistyped, or the page may have moved.",
+  actions: [
+    { href: "/", label: "BACK TO HOME", variant: "gold" as const },
+    { href: membershipFormUrl, label: "JOIN US", variant: "line" as const },
+  ],
+};
