@@ -1,0 +1,91 @@
+/* ---------------------------------------------------------------------------
+   The map's affordances.
+
+   The hint names the interaction in the words the device uses — a tap on glass,
+   a hover under a mouse — beside a dot drawn like the pins it refers to. The
+   region row is the phone's main control: the map is a picture there and the
+   row is how a region is chosen, one 44px button each.
+--------------------------------------------------------------------------- */
+.tgva-map-hint {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-brand-light);
+}
+
+.tgva-map-hint-dot {
+  position: relative;
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--color-brand);
+  box-shadow: 0 0 0 2px var(--color-white);
+}
+
+.tgva-map-hint-dot::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border-radius: 50%;
+  background: var(--color-brand-light);
+  animation: tgva-pin-pulse 2.8s ease-in-out infinite;
+}
+
+.tgva-map-hint-mouse {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tgva-map-hint-touch {
+    display: none;
+  }
+
+  .tgva-map-hint-mouse {
+    display: inline;
+  }
+}
+
+.tgva-region-chips {
+  display: none;
+}
+
+@media (max-width: 46rem) {
+  .tgva-region-chips {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+
+  .tgva-region-chip {
+    min-height: 2.75rem;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid rgba(54, 10, 111, 0.22);
+    border-radius: 8px;
+    background: var(--color-white);
+    font-family: var(--font-display);
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--color-brand);
+    cursor: pointer;
+    transition:
+      background-color 0.25s var(--ease-out-soft),
+      border-color 0.25s var(--ease-out-soft),
+      color 0.25s var(--ease-out-soft);
+  }
+
+  .tgva-region-chip.is-active {
+    border-color: var(--color-brand);
+    background: var(--color-brand);
+    color: var(--color-white);
+    box-shadow: inset 0 -2px 0 var(--color-gold);
+  }
+}
