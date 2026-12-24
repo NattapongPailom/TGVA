@@ -3862,25 +3862,7 @@ select:disabled,
   }
 }
 
-/* ---------------------------------------------------------------------------
-   Hero climb. Both halves are moved by HeroLift through these two custom
-   properties, and both move on `translate` so the page's layout never changes.
---------------------------------------------------------------------------- */
-@layer components {
-  .tgva-hero-card {
-    translate: 0 calc(-1 * var(--tgva-hero-lift, 0px));
-    will-change: translate;
-  }
-
-  /* Sinks as the page scrolls, which brings the aircraft down to meet the card.
-     The strip this opens at the top of the clip never outruns the scroll, so it
-     stays behind the header. */
-  .tgva-hero-video {
-    translate: 0 var(--tgva-hero-pan, 0px);
-    will-change: translate;
-  }
-}
-
+@import "./styles/hero-climb.css";
 @import "./styles/services-rail.css";
 @import "./styles/mission.css";
 @import "./styles/summary-band.css";
