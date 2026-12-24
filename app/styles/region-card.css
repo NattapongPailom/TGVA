@@ -1,0 +1,50 @@
+/* ---------------------------------------------------------------------------
+   The region card.
+
+   Above 46rem it floats over the map, placed against the marker's latitude by
+   WhereWeFly's own measurement. Below it, that stops being possible: the map is
+   only ~135px tall on a 390px screen while the card is nearer 400px, so the
+   "popover" covered the section heading above it and spilled past the map
+   below, with three scroll surfaces stacked inside one thumb's reach.
+
+   So on a phone it is not a popover at all. It drops into flow under the map,
+   full width, and the list takes a share of the viewport rather than a fixed
+   320px. `.tgva-map-plot` is what keeps the pin layer bounded to the map while
+   this sits below it.
+--------------------------------------------------------------------------- */
+.tgva-map-plot {
+  position: relative;
+}
+
+.tgva-region-card {
+  position: absolute;
+  top: 0;
+  left: 3%;
+  z-index: 5;
+  width: min(21rem, 80vw);
+  box-shadow: 0 22px 46px rgba(54, 10, 111, 0.18);
+}
+
+.tgva-region-list {
+  max-height: 20rem;
+}
+
+@media (min-width: 40.001rem) {
+  .tgva-region-card {
+    width: 21rem;
+  }
+}
+
+@media (max-width: 46rem) {
+  .tgva-region-card {
+    position: static;
+    width: 100%;
+    margin-top: 1rem;
+    /* In flow under the map, so it is no longer floating over anything. */
+    box-shadow: none;
+  }
+
+  .tgva-region-list {
+    max-height: min(60vh, 26rem);
+  }
+}
