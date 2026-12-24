@@ -4373,8 +4373,11 @@ select:disabled,
   /* Four across, two by two, or one column — never three. The auto-fit grid
      this replaces fitted three at tablet widths and left the fourth figure
      alone on a row of its own. */
+  /* The padding keeps the first row of figures clear of the wordmark's fading
+     foot, which they used to all but touch. The rule still sits under it. */
   .tgva-band-table {
     display: grid;
+    padding-top: clamp(0.75rem, 1.8vw, 1.5rem);
     border-top: 1px solid rgba(54, 10, 111, 0.15);
     grid-template-columns: 1fr;
   }
