@@ -405,49 +405,7 @@
   }
 }
 
-/* ---------------------------------------------------------------------------
-   The page gutter.
-
-   One expression, no breakpoint: 4vw, floored at 1.25rem and capped at the
-   3rem the design system commits to, which it reaches at 1200px. The cap is
-   the desktop value; below it the gutter gives way rather than eating the
-   screen. At 390px a fixed 3rem each side took 96px — a quarter of the
-   viewport — and at 320px it took 30% of it.
---------------------------------------------------------------------------- */
-.tgva-gutter {
-  /* The gutter, or the notch, whichever is larger. In landscape on a notched
-     phone the inset is the bigger of the two and the text would otherwise run
-     under the sensor housing. */
-  padding-left: max(clamp(1.25rem, 4vw, 3rem), env(safe-area-inset-left));
-  padding-right: max(clamp(1.25rem, 4vw, 3rem), env(safe-area-inset-right));
-}
-
-/* The skip link. Off-screen rather than `display: none`, so it stays in the
-   tab order; it travels back in on focus instead of appearing, because an
-   element that pops into existence at the top of the page is harder to
-   believe than one that arrives. */
-.tgva-skip {
-  position: fixed;
-  top: 0.75rem;
-  left: 0.75rem;
-  z-index: 100;
-  padding: 0.85rem 1.25rem;
-  border-radius: var(--radius-full, 9999px);
-  background: var(--color-gold);
-  color: var(--color-ink);
-  font-family: var(--font-display);
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  translate: 0 calc(-100% - 1.5rem);
-  transition: translate 0.3s var(--ease-out-soft);
-}
-
-.tgva-skip:focus-visible {
-  translate: 0 0;
-}
-
+@import "./styles/gutter.css";
 @import "./styles/cursors.css";
 @import "./styles/ambient.css";
 @import "./styles/region-card.css";
