@@ -58,8 +58,11 @@ function DepartureMark() {
 /** Kept in step with the flight keyframes in globals.css. */
 const LAUNCH_MS = 1200;
 
+/* In forced colours the browser drops backgrounds, so a filled button would be
+   left as bare text while its outlined neighbour kept a shape. The border is
+   drawn there only, so the normal layout is unchanged. */
 const base =
-  "relative isolate inline-flex items-center rounded-full font-display font-bold tracking-[0.1em] transition-colors duration-500";
+  "relative isolate inline-flex items-center rounded-full font-display font-bold tracking-[0.1em] transition-colors duration-500 forced-colors:border-[1.5px] forced-colors:border-solid";
 
 /**
  * Each variant names its resting shell, the plain hover it falls back to, the
