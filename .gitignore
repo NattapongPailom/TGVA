@@ -59,3 +59,7 @@ next-env.d.ts
 
 # claude: personal settings stay local; the shared ones are committed
 /.claude/settings.local.json
+
+# local audit reports and their screenshots, never committed
+/FRONTEND-AUDIT.md
+/frontend-audit/
