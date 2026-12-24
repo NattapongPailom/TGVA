@@ -1,0 +1,134 @@
+@keyframes tgva-spoke-draw {
+  from {
+    opacity: 0;
+    stroke-dasharray: 1200;
+    stroke-dashoffset: 1200;
+  }
+  to {
+    opacity: 1;
+    stroke-dasharray: 1200;
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Video transport: the flash that confirms a play/pause tap, and the smaller
+   swap the control-bar glyphs use when they change. */
+@keyframes tgva-transport-burst {
+  from {
+    opacity: 0.92;
+    transform: scale(0.7);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.45);
+  }
+}
+
+@keyframes tgva-icon-swap {
+  from {
+    opacity: 0;
+    transform: scale(0.55);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Loading screen: one eased coin-flip, then a rest before the next. The
+   per-keyframe timing function eases only the turning segment (0.8s); the
+   tail holds the icon still (0.6s) and is when the icon swaps. */
+
+/* Hands each icon its turn on screen. Percentages are cut for the four icons
+   in LOADER_ICONS over a 5.6s master cycle, so one icon holds for 1.4s — one
+   flip — and the handover lands inside the rest, while nothing is moving.
+   Driving this from CSS rather than JavaScript matters: on the slow connection
+   that keeps this screen up longest, the stylesheet arrives well before the
+   bundle, and a JS-driven cycle would sit frozen on the first icon. */
+@keyframes tgva-loader-icon-cycle {
+  0%,
+  22% {
+    opacity: 1;
+  }
+  25%,
+  97% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* Buttons. Hover drops a panel in from above while a second copy of the label
+   rolls in behind it, so the colour change reads as one surface replacing
+   another rather than a tint. Clicking a link that leaves the site flies a
+   plane out of the button, laying a black trail behind it. */
+@keyframes tgva-btn-trail {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes tgva-btn-plane {
+  from {
+    left: -14%;
+  }
+  to {
+    left: 110%;
+  }
+}
+
+/* The one button on the page that asks for attention outright. A ring of gold
+   pushes out past the pill and fades — box-shadow rather than an element, so
+   the button's own overflow:hidden doesn't clip it. */
+@keyframes tgva-beacon {
+  0% {
+    box-shadow: 0 0 0 0 rgba(216, 166, 87, 0.6);
+  }
+  55% {
+    box-shadow: 0 0 0 10px rgba(216, 166, 87, 0.16);
+  }
+  80%,
+  100% {
+    box-shadow: 0 0 0 14px rgba(216, 166, 87, 0);
+  }
+}
+
+/* The scrim's JavaScript-free expiry. `visibility` is what makes it real: an
+   overlay left at opacity 0 is still painted, and this one has to be gone. */
+@keyframes tgva-loader-expire {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes tgva-loader-flip {
+  0% {
+    transform: rotateY(0deg);
+    animation-timing-function: cubic-bezier(0.62, 0, 0.3, 1);
+  }
+  58% {
+    transform: rotateY(360deg);
+  }
+  100% {
+    transform: rotateY(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
