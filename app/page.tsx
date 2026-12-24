@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { LoadingScreen } from "@/components/motion/LoadingScreen";
 import { EventAnnouncement } from "@/components/sections/EventAnnouncement";
 import { SiteHeader } from "@/components/layout/SiteHeader";
@@ -11,6 +12,12 @@ import { SilkBand } from "@/components/sections/SilkBand";
 import { WhereWeFly } from "@/components/sections/WhereWeFly";
 import { OurFleet } from "@/components/sections/OurFleet";
 import { JoinUs } from "@/components/sections/JoinUs";
+
+/* Set per page rather than in the layout, where every page under it, the 404
+   included, would inherit the home page's address as its own. */
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 export default function HomePage() {
   return (
