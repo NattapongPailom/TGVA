@@ -32,8 +32,12 @@ export function WhoWeAre() {
           /* On a phone the clip is sized to the airframe, not to the hero. The
              aircraft spans ~1300 of the footage's 1600px, so the full jet only
              fits while the box is no taller than ~73% of its width — the
-             420px floor the desktop uses cut off both the nose and the tail. */
-          className="relative z-1 h-[min(73vw,26.25rem)] w-full overflow-hidden bg-brand-deep md:h-[clamp(26.25rem,52vw,47.5rem)]"
+             420px floor the desktop uses cut off both the nose and the tail.
+             From md up the clip also gives way to the window's height, leaving
+             18rem under it for the bar and the card's eyebrow and headline, so
+             a laptop's first screen says what TGVA is instead of showing only
+             footage. */
+          className="relative z-1 h-[min(73vw,26.25rem)] w-full overflow-hidden bg-brand-deep md:h-[clamp(26.25rem,min(52vw,100svh_-_18rem),47.5rem)]"
         >
           <AmbientVideo
             src="/video/who-we-are.mp4"
