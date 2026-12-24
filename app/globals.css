@@ -3054,7 +3054,7 @@ select:disabled,
     align-items: center;
     gap: 8px;
     font-family: var(--font-display);
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.22em;
     text-transform: uppercase;
@@ -3090,7 +3090,7 @@ select:disabled,
     background: rgba(216, 166, 87, 0.16);
     box-shadow: inset 0 0 0 1px rgba(143, 98, 19, 0.35);
     font-family: var(--font-display);
-    font-size: 9px;
+    font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.18em;
     text-transform: uppercase;
@@ -5937,7 +5937,7 @@ select:disabled,
 
   .tgva-crewpass-label {
     font-family: var(--font-display);
-    font-size: 9.5px;
+    font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.24em;
     color: var(--color-ink-mute);
@@ -6000,7 +6000,7 @@ select:disabled,
     box-shadow: inset 0 0 0 1px rgba(143, 98, 19, 0.45);
     color: var(--color-gold-deep);
     font-family: var(--font-display);
-    font-size: 9.5px;
+    font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.2em;
   }
@@ -6149,7 +6149,7 @@ select:disabled,
     border-radius: 999px;
     background: var(--color-gold);
     color: var(--color-brand-deep);
-    font-size: 9.5px;
+    font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.2em;
   }
@@ -6298,7 +6298,7 @@ select:disabled,
     background: rgba(216, 166, 87, 0.14);
     box-shadow: inset 0 0 0 1px rgba(216, 166, 87, 0.45);
     font-family: var(--font-display);
-    font-size: 10.5px;
+    font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.22em;
     text-transform: uppercase;
@@ -6624,7 +6624,7 @@ select:disabled,
   .tgva-gd-qrnote {
     display: block;
     font-family: var(--font-display);
-    font-size: 8.5px;
+    font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.2em;
     color: var(--color-ink-mute);
@@ -6651,7 +6651,7 @@ select:disabled,
 
   .tgva-gd-label {
     font-family: var(--font-display);
-    font-size: 9px;
+    font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.2em;
     color: var(--color-ink-mute);
@@ -6701,7 +6701,7 @@ select:disabled,
     border-bottom: 1px solid var(--color-brand-deep);
     text-align: left;
     font-family: var(--font-display);
-    font-size: 9px;
+    font-size: 11px;
     font-weight: 700;
     letter-spacing: 0.2em;
     color: var(--color-ink-mute);
@@ -6830,7 +6830,7 @@ select:disabled,
     height: 74px;
     border-radius: 50%;
     color: var(--color-brand-light);
-    font-size: 10px;
+    font-size: 11px;
     line-height: 1.2;
     text-align: center;
     box-shadow:
@@ -7067,7 +7067,7 @@ select:disabled,
     .tgva-gd-stamp.is-on {
       width: 62px;
       height: 62px;
-      font-size: 8.5px;
+      font-size: 11px;
     }
 
     .tgva-gd-foot {
