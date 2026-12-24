@@ -213,12 +213,16 @@ export function SiteHeader() {
               requestAnimationFrame(() => scrollToHash("/#top"));
             }}
           >
+            {/* Drawn at most about 170px wide. Only the gold logo shows when a
+                page opens, so only it is fetched ahead of the page; the dark one
+                takes over once the bar compacts. */}
             <Image
               className="tgva-logo-light"
               src="/images/logo-tgva-gold.png"
               alt=""
               width={1179}
               height={339}
+              sizes="180px"
               priority
             />
             <Image
@@ -227,7 +231,7 @@ export function SiteHeader() {
               alt=""
               width={866}
               height={288}
-              priority
+              sizes="180px"
             />
           </Link>
 
