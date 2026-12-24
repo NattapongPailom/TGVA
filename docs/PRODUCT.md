@@ -10,7 +10,7 @@ web
 
 Primary: Infinite Flight pilots who do not know TGVA yet. They arrive curious about joining a virtual airline, evaluate whether this one is active, well-run and worth their flying time, and the job the site does for them is a decision: join, and go to the membership form.
 
-Existing members are not the site's audience. Day-to-day community life happens in Discord, not here.
+Existing members are not the site's audience. Day-to-day community life happens off the site, not here.
 
 ## Product Purpose
 
@@ -24,7 +24,7 @@ A Thai-identity virtual airline: "Smooth as Silk" carried into the virtual skies
 
 ## Operating Context
 
-- Flying happens in Infinite Flight; community life happens in Discord.
+- Flying happens in Infinite Flight; community life happens off the site. The site links the channels in `social` (`content/site.ts`): Instagram and the Infinite Flight Community.
 - Membership sign-up is an external Google Form (`membershipFormUrl` in `tgva/content/site.ts`).
 - Routes, flight numbers, aircraft and block times come from the team's own timetable document.
 - The organisation runs on named executive roles (CEO, COO, Chief Pilot, HR Director, CMO), some currently vacant.

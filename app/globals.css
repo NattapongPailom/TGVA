@@ -19,8 +19,8 @@
      still unmistakably gold. */
   --color-gold-deep: #8f6213;
 
-  /* The Route Detail sheet's purple. Deliberately lighter than --color-brand:
-     it sits on white, where the darker brand reads almost black. */
+  /* The Route Detail sheet's purple: greyer than --color-brand at almost the
+     same lightness (very slightly darker, not lighter). See docs/DESIGN.md. */
   --color-route: #301661;
 
 
