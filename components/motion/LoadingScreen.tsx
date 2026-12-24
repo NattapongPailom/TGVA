@@ -27,8 +27,24 @@ const FADE_MS = 250;
 /** Every icon gets one flip before handing over to the next. */
 const ICON_CYCLE_MS = CYCLE_MS * LOADER_ICONS.length;
 
+/** The hero clip's poster, as an absolute URL, if the page has one. */
+function heroPoster() {
+  return document.querySelector<HTMLVideoElement>("[data-hero-clip] video")?.poster || null;
+}
+
+/** The page has loaded, or at least its fonts and the hero's poster have. */
+function firstScreenReady() {
+  if (document.readyState === "complete") return true;
+  const poster = heroPoster();
+  return (
+    !!poster &&
+    document.fonts.status === "loaded" &&
+    performance.getEntriesByName(poster, "resource").length > 0
+  );
+}
+
 /**
- * Sits over the page until it has finished loading. How long that takes is the
+ * Sits over the page until its first screen has loaded. How long that takes is the
  * visitor's connection, not a script: a fast one sees a single flip of the
  * orchid, a slow one sees the icons hand over one by one. Nothing here waits on
  * purpose beyond MIN_VISIBLE_MS.
@@ -36,6 +52,12 @@ const ICON_CYCLE_MS = CYCLE_MS * LOADER_ICONS.length;
 export function LoadingScreen() {
   const [leaving, setLeaving] = useState(false);
   const [gone, setGone] = useState(false);
+  /**
+   * Whether scrolling is held: only if the first screen was still loading when
+   * this script started. Nothing it renders depends on it, so the server's
+   * value never has to match.
+   */
+  const [holding] = useState(() => typeof document !== "undefined" && !firstScreenReady());
   const { claim, finish: released } = useIntro();
 
   useEffect(() => {
@@ -43,7 +65,6 @@ export function LoadingScreen() {
     // something is covering it rather than resolving as if nothing were.
     claim();
 
-    const startedAt = Date.now();
     const timers: ReturnType<typeof setTimeout>[] = [];
 
     const finish = () => {
@@ -61,22 +82,46 @@ export function LoadingScreen() {
       );
     };
 
-    const settle = () =>
-      timers.push(setTimeout(finish, Math.max(0, MIN_VISIBLE_MS - (Date.now() - startedAt))));
+    let alive = true;
+    let settled = false;
+    const settle = () => {
+      if (!alive || settled) return;
+      settled = true;
+      // The scrim has been up since the first paint, not since this effect,
+      // so time it from the start of the navigation.
+      timers.push(setTimeout(finish, Math.max(0, MIN_VISIBLE_MS - performance.now())));
+    };
 
-    if (document.readyState === "complete") settle();
-    else window.addEventListener("load", settle, { once: true });
+    /* The first screen is ready once the fonts are in and the hero's poster,
+       the largest thing in it, can be drawn. Waiting for `load` held the page
+       for every later request as well (the clip's metadata, images further
+       down), about 2.3s past the poster on a slow phone. On such a phone the
+       poster is usually drawn before this script even runs, and then scrolling
+       is never held at all; it is held only while the first screen is still
+       on its way. `load` stays as the fallback for a page without the poster,
+       or one whose poster fails. */
+    if (firstScreenReady()) settle();
+    else {
+      window.addEventListener("load", settle, { once: true });
+      const poster = heroPoster();
+      if (poster) {
+        const image = new Image();
+        image.src = poster;
+        Promise.all([image.decode(), document.fonts.ready]).then(settle, () => {});
+      }
+    }
 
     const failsafe = setTimeout(finish, TIMEOUT_MS);
 
     return () => {
+      alive = false;
       timers.forEach(clearTimeout);
       clearTimeout(failsafe);
       window.removeEventListener("load", settle);
     };
   }, [claim, released]);
 
-  useScrollLock(!gone);
+  useScrollLock(holding && !gone);
 
   if (gone) return null;
 
