@@ -80,11 +80,13 @@ export function SiteFooter({ sticky = true }: { sticky?: boolean }) {
               <span
                 key={channel.label}
                 aria-disabled="true"
-                aria-label={`${channel.label} — no link published yet`}
                 title={`${channel.label} — no link published yet`}
                 className="tgva-foot-channel is-idle"
               >
                 <SocialIcon name={channel.icon} />
+                {/* Text, not aria-label: a label on a plain span is not
+                    allowed, so screen readers may skip it. */}
+                <span className="sr-only">{`${channel.label} — no link published yet`}</span>
               </span>
             ),
           )}
