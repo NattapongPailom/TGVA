@@ -1,0 +1,152 @@
+/* ---------------------------------------------------------------------------
+   Buttons. Both halves move on `translate`, which is the property Tailwind v4
+   shifts elements with — a `transform` transition here would never fire. The
+   panel's resting radius is set here too, not with a `rounded-*` utility:
+   utilities outrank this layer and the corners would never square off.
+--------------------------------------------------------------------------- */
+@layer components {
+  .tgva-btn-cover {
+    border-radius: 9999px;
+    translate: 0 -101%;
+    transition:
+      translate 0.5s cubic-bezier(0.4, 0, 0, 1),
+      border-radius 0.5s cubic-bezier(0.4, 0, 0, 1);
+  }
+
+  .tgva-btn:hover .tgva-btn-cover,
+  .tgva-btn:focus-visible .tgva-btn-cover {
+    translate: 0 0;
+    border-radius: 0;
+  }
+
+  /* Clips the roll and gives the incoming copy its containing block, so the
+     -110% below is one line-height rather than one button-height. */
+  .tgva-btn-clip {
+    position: relative;
+    display: block;
+    overflow: hidden;
+  }
+
+  .tgva-btn-label {
+    display: block;
+    transition: translate 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* The copy that arrives, drawn in the colour the panel lands behind it.
+     attr() keeps it in step with the real label with nothing to maintain. */
+  .tgva-btn-label::after {
+    content: attr(data-label);
+    position: absolute;
+    top: -110%;
+    left: 0;
+    display: block;
+    white-space: nowrap;
+    color: var(--tgva-btn-alt);
+  }
+
+  .tgva-btn:hover .tgva-btn-label,
+  .tgva-btn:focus-visible .tgva-btn-label {
+    translate: 0 110%;
+  }
+
+  /* Whatever brought the click — pointer, tap or keyboard — hold the panel
+     down while the plane is out. The trail is black, and on a dark button it
+     would otherwise be flying across nothing. */
+  .tgva-btn:has(.tgva-btn-trail) .tgva-btn-cover {
+    translate: 0 0;
+    border-radius: 0;
+  }
+
+  .tgva-btn-trail {
+    transform-origin: left center;
+    animation: tgva-btn-trail 1.2s cubic-bezier(0.45, 0, 0.2, 1) forwards;
+  }
+
+  .tgva-btn-plane {
+    animation: tgva-btn-plane 1.2s cubic-bezier(0.45, 0, 0.2, 1) forwards;
+  }
+
+  /* Scroll reveal. Only ever applied by components/motion/Reveal.tsx once it
+     has confirmed the element is off screen — never in the server's markup, or
+     the page would arrive blank and stay that way until the bundle lands. */
+  .tgva-reveal {
+    opacity: 0;
+    translate: 0 28px;
+    transition:
+      opacity 0.7s var(--ease-out-soft),
+      translate 0.7s var(--ease-out-soft);
+    transition-delay: calc(var(--tgva-reveal-index, 0) * 80ms);
+  }
+
+  .tgva-reveal.is-in {
+    opacity: 1;
+    translate: none;
+  }
+
+  /* The no-JS fallback only. LoadingScreen.tsx fires its own failsafe at the
+     same 4s and unmounts ~330ms later, so the script normally gets there first
+     — which matters, because the scroll lock is its to release. Move this delay
+     and move TIMEOUT_MS with it. */
+  .tgva-loader {
+    animation: tgva-loader-expire 0.4s linear 4s forwards;
+  }
+
+  .tgva-btn-beacon {
+    animation: tgva-beacon 2.8s var(--ease-out-soft) infinite;
+  }
+
+  /* Once the pointer is on it the ring has done its job. */
+  .tgva-btn-beacon:hover,
+  .tgva-btn-beacon:focus-visible {
+    animation-play-state: paused;
+  }
+}
+
+/* Chapter rail in Inside TGVA: the marker grows and turns gold on the chapter
+   the reader is currently in. */
+@layer components {
+  .tgva-step {
+    display: grid;
+    grid-template-columns: 1.75rem 1fr;
+    align-items: center;
+    color: var(--color-ink-mute);
+    /* Scale rather than font-size: the rail is a fixed list and growing the
+       type would push the entries below it around. */
+    transform-origin: left center;
+    transition:
+      color 0.35s var(--ease-out-soft),
+      scale 0.35s var(--ease-out-soft);
+  }
+
+  .tgva-step:hover,
+  .tgva-step[data-active="true"] {
+    scale: 1.09;
+  }
+
+  .tgva-step::before {
+    content: "";
+    height: 2px;
+    width: 0.5rem;
+    border-radius: 2px;
+    background: currentColor;
+    opacity: 0.4;
+    transition:
+      width 0.35s var(--ease-out-soft),
+      background-color 0.35s var(--ease-out-soft),
+      opacity 0.35s var(--ease-out-soft);
+  }
+
+  .tgva-step:hover {
+    color: var(--color-brand);
+  }
+
+  .tgva-step[data-active="true"] {
+    color: var(--color-brand);
+  }
+
+  .tgva-step[data-active="true"]::before {
+    width: 1.25rem;
+    background: var(--color-gold);
+    opacity: 1;
+  }
+}
