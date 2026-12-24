@@ -146,7 +146,7 @@ export function StaffPass({ member, index }: { member: StaffMember; index: numbe
                 variant="gold"
                 motion="roll"
                 size="compact"
-                aria-label={`Apply for ${member.role}. Opens the application on Google Forms in a new tab.`}
+                aria-label={`Apply now for ${member.role}. Opens the application on Google Forms in a new tab.`}
               >
                 APPLY NOW
               </ActionLink>
@@ -193,11 +193,13 @@ export function StaffChannels({ links, name }: { links?: StaffLinks; name: strin
           <span
             key={key}
             aria-disabled="true"
-            aria-label={`${name} on ${label} — no link yet`}
             title={`${label} — link coming soon`}
             className="tgva-staff-channel is-idle"
           >
             <SocialIcon name={key} />
+            {/* Text, not aria-label: a label on a plain span is one assistive
+                technology is free to ignore. */}
+            <span className="sr-only">{`${name} on ${label} — no link yet`}</span>
           </span>
         );
       })}
