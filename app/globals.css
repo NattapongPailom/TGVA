@@ -448,47 +448,7 @@
   translate: 0 0;
 }
 
-/* ---------------------------------------------------------------------------
-   Cursors.
-
-   A browser hands a button the arrow and a link the hand, which tells the
-   reader two different things about two controls that both do something. Every
-   control that answers a click gets the hand; anything that has stopped
-   answering says so instead.
-
-   Deliberately outside `@layer`: unlayered rules outrank every layer, so no
-   preflight default, utility class or component rule can quietly take the
-   cursor back.
---------------------------------------------------------------------------- */
-button,
-summary,
-select,
-label[for],
-a[href],
-[role="button"],
-[role="link"],
-[role="tab"],
-[role="option"],
-[role="menuitem"],
-[onclick] {
-  cursor: pointer;
-}
-
-button:disabled,
-select:disabled,
-[aria-disabled="true"] {
-  cursor: not-allowed;
-}
-
-/* A control that drags says drag, not click. */
-.tgva-fleet-grip {
-  cursor: grab;
-}
-
-.tgva-fleet-grip:active {
-  cursor: grabbing;
-}
-
+@import "./styles/cursors.css";
 @import "./styles/ambient.css";
 @import "./styles/region-card.css";
 @import "./styles/region-pins.css";
