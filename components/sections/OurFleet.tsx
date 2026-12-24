@@ -43,7 +43,7 @@ const MENU_BOARDS = ["", ...makers] as const;
 
 const labelFor = (board: Board | "") => (board === "" ? "ALL" : board.toUpperCase());
 
-/** Matches the slide duration in globals.css. */
+/** Matches the slide duration in app/styles/fleet.css. */
 const SLIDE_MS = 620;
 /** How far the board must be dragged before letting go sends it home. */
 const DISMISS_AT = 0.32;

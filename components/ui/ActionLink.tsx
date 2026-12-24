@@ -55,7 +55,7 @@ function DepartureMark() {
   );
 }
 
-/** Kept in step with the flight keyframes in globals.css. */
+/** Kept in step with the flight keyframes in app/styles/motion.css. */
 const LAUNCH_MS = 1200;
 
 /* In forced colours the browser drops backgrounds, so a filled button would be

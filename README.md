@@ -94,7 +94,8 @@ tgva/
 ├── app/                  Routes, metadata, icons, sitemap, robots
 │   ├── page.tsx          Home page — section order is set here
 │   ├── events/           The /events page
-│   └── globals.css       Design tokens and component styles
+│   ├── globals.css       Design tokens, then the styles below in cascade order
+│   └── styles/           Component styles, one file per part of the site
 ├── components/
 │   ├── layout/           Site header (nav + mobile sheet) and footer
 │   ├── sections/         One component per home-page section

@@ -40,6 +40,10 @@
   --ease-in-out-soft: cubic-bezier(0.42, 0, 0.58, 1);
 }
 
+/* Everything else, one file per part of the site. The order below is the
+   cascade order: a later file wins a tie with an earlier one, as it did when
+   all of this was one file. Add a new file where its rules belong in that
+   order, not simply at the end. */
 @import "./styles/base.css";
 @import "./styles/gutter.css";
 @import "./styles/cursors.css";
