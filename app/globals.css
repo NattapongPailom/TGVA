@@ -489,31 +489,7 @@ select:disabled,
   cursor: grabbing;
 }
 
-/* ---------------------------------------------------------------------------
-   Ambient animation. Scroll-triggered motion lives in components; these are
-   the self-running loops that would be wasteful to drive from JavaScript.
---------------------------------------------------------------------------- */
-@keyframes tgva-marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-@keyframes tgva-pin-pulse {
-  0%,
-  100% {
-    opacity: 0.28;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.7;
-    transform: scale(1.9);
-  }
-}
-
+@import "./styles/ambient.css";
 @import "./styles/region-card.css";
 @import "./styles/region-pins.css";
 @import "./styles/map-affordances.css";
