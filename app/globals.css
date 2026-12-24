@@ -5129,6 +5129,20 @@ select:disabled,
       padding-block: 0.95rem;
     }
 
+    /* The footer's links, 22px tall as text, each get a full 44px row. The
+       list's own gap and top padding give way by the same amount, so the
+       column keeps its rhythm instead of growing. */
+    .tgva-fold ul {
+      gap: 0;
+      padding-top: 0.6rem;
+    }
+
+    .tgva-fold li > * {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.75rem;
+    }
+
     /* Forty-five of these are tapped one-handed on a phone. */
     .tgva-city-row {
       padding-block: 0.85rem;
