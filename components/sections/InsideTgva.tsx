@@ -102,7 +102,7 @@ export function InsideTgva() {
                 when the reader reaches for it. A centred fan wants a centred
                 label, so the mission names itself between the divider's own
                 diamonds rather than under a rule running off to one side. */}
-            <Reveal className="mt-12">
+            <Reveal className="tgva-stack-frame mt-12">
               <DiamondRule label="Our mission" className="mb-7.5" />
 
               <div className="tgva-stack">
