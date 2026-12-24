@@ -13,7 +13,7 @@ const MIN_VISIBLE_MS = 300;
  * Never trap the visitor if an asset stalls.
  *
  * This is deliberately tied to the scrim's JavaScript-free expiry in
- * globals.css — `tgva-loader-expire`, which starts at 4s. The two used to be
+ * app/styles/buttons.css — `tgva-loader-expire`, which starts at 4s. The two used to be
  * set independently, at 4s and 8s, and the gap between them was real: from 4.4s
  * the scrim was invisible while `gone` was still false, so the page looked
  * ready and `useScrollLock` was still holding it. Firing here at 4s makes the

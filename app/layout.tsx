@@ -51,7 +51,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      /* Declares the smooth scrolling set in globals.css, so route changes jump
+      /* Declares the smooth scrolling set in styles/base.css, so route changes jump
          to the top instead of animating the whole page there. */
       data-scroll-behavior="smooth"
       className={`${archivo.variable} ${sarabun.variable} ${plexMono.variable} antialiased`}

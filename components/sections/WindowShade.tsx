@@ -16,7 +16,7 @@ import { useEffect, useRef } from "react";
  * The shade is clipped to the window's opening, measured off the artwork:
  * public/images/window-seat.jpg is 890×1055, and the opening sits at 170–718
  * across and 146–1016 down, a rounded oblong of 50% / 36% radii. A new
- * picture means re-measuring those four numbers in globals.css.
+ * picture means re-measuring those four numbers in app/styles/base.css.
  */
 export function WindowShade() {
   const ref = useRef<HTMLDivElement>(null);
