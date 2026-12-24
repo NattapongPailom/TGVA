@@ -1,0 +1,615 @@
+/* ---------------------------------------------------------------------------
+   Route Detail, drawn as a ticket. The stub carries the journey and all of its
+   motion — the track draws itself, the aircraft flies it, the pin lands and
+   keeps signalling. Below the perforation it becomes a boarding pass, then a
+   card per aircraft type. A route the timetable has not reached yet turns warm
+   and its flight stops halfway.
+--------------------------------------------------------------------------- */
+@keyframes tgva-t-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Only as far as the timetable goes. */
+@keyframes tgva-t-draw-part {
+  to {
+    stroke-dashoffset: 218;
+  }
+}
+
+@keyframes tgva-t-flow {
+  to {
+    stroke-dashoffset: -15;
+  }
+}
+
+@keyframes tgva-t-fade {
+  to {
+    opacity: 1;
+  }
+}
+
+/* `scale` and `translate` rather than `transform`: these elements carry an SVG
+   transform attribute for their position, and a CSS transform would replace it
+   — which is how the origin marker once ended up 21px off its own line. */
+@keyframes tgva-t-pop {
+  from {
+    opacity: 0;
+    scale: 0.4;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@keyframes tgva-t-ping {
+  from {
+    opacity: 0.85;
+    scale: 0.35;
+  }
+  to {
+    opacity: 0;
+    scale: 3.6;
+  }
+}
+
+@keyframes tgva-t-drop {
+  from {
+    opacity: 0;
+    translate: 0 -18px;
+  }
+  60% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes tgva-t-touchdown {
+  to {
+    opacity: 0;
+  }
+}
+
+/* Arrived, and staying arrived — the difference between an animation that
+   ended and a place the route reaches. */
+@keyframes tgva-t-arrived {
+  0% {
+    opacity: 0;
+    scale: 0.55;
+  }
+  30% {
+    opacity: 0.75;
+    scale: 1;
+  }
+  75%,
+  100% {
+    opacity: 0;
+    scale: 2.1;
+  }
+}
+
+@keyframes tgva-t-arrived-dot {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  30% {
+    opacity: 1;
+  }
+}
+
+@layer components {
+  .tgva-ticket {
+    --tgva-notch: 1.05rem;
+    width: min(44rem, 100%);
+    margin: auto;
+    overflow: hidden;
+    border-radius: 4px 4px 14px 14px;
+    /* No ground of its own. The notches are masked out of the stub and the
+       body, and a white ticket behind them filled every one back in as a white
+       half-disc on the purple. The parts carry their own white instead, and the
+       shadow is a filter so it follows the punched outline, which a box-shadow
+       — drawn around the rectangle — never could. */
+    filter: drop-shadow(0 30px 45px rgba(9, 4, 18, 0.45));
+  }
+
+  /* ---- stub ---- */
+  .tgva-ticket-stub {
+    position: relative;
+    overflow: hidden;
+    padding: 1.9rem clamp(1.5rem, 4vw, 2.4rem) 2.6rem;
+    background: linear-gradient(150deg, var(--color-route) 0%, var(--color-brand-deep) 100%);
+    color: var(--color-cream);
+  }
+
+  /* The source is grey land on a white ground. Inverted, white becomes black —
+     and black is the identity for `screen`, so the ground drops out entirely
+     while the land lifts the stub a little. No transparent PNG required. */
+  .tgva-ticket-map {
+    object-fit: cover;
+    filter: invert(1);
+    mix-blend-mode: screen;
+    opacity: 0.3;
+    pointer-events: none;
+  }
+
+  .tgva-ticket-stub > *:not(.tgva-ticket-map, .tgva-ticket-close) {
+    position: relative;
+  }
+
+  .tgva-ticket-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border: 1px solid rgba(247, 243, 238, 0.35);
+    border-radius: 3px;
+    color: rgba(247, 243, 238, 0.8);
+    cursor: pointer;
+    transition:
+      background-color 0.3s var(--ease-out-soft),
+      color 0.3s var(--ease-out-soft);
+  }
+
+  .tgva-ticket-close:hover {
+    background: rgba(247, 243, 238, 0.16);
+    color: var(--color-cream);
+  }
+
+  .tgva-ticket-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding-right: 2.25rem;
+  }
+
+  .tgva-ticket-top span {
+    font-family: var(--font-display);
+    font-size: 12.5px;
+    font-weight: 600;
+    color: rgba(247, 243, 238, 0.72);
+  }
+
+  .tgva-ticket-top span:last-child {
+    text-align: right;
+  }
+
+  .tgva-ticket-route {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: clamp(0.75rem, 2.5vw, 1.5rem);
+    margin-top: 0.35rem;
+  }
+
+  .tgva-ticket-route b {
+    font-family: var(--font-display);
+    font-size: clamp(2.375rem, 5.6vw, 3.875rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.035em;
+    color: var(--color-cream);
+  }
+
+  /* The box matches the viewBox, so the track fills it without stretching. */
+  .tgva-ticket-track {
+    aspect-ratio: 400 / 44;
+  }
+
+  .tgva-ticket-track svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  /* ---- the journey ---- */
+  .tgva-t-under {
+    fill: none;
+    stroke: rgba(216, 166, 87, 0.28);
+    stroke-width: 1.6;
+    stroke-dasharray: 3 5;
+  }
+
+  .tgva-t-line {
+    fill: none;
+    stroke: var(--color-gold);
+    stroke-width: 2.6;
+    stroke-linecap: round;
+    stroke-dasharray: 400;
+    stroke-dashoffset: 400;
+    animation: tgva-t-draw 1.35s cubic-bezier(0.35, 0, 0.2, 1) 0.28s forwards;
+  }
+
+  .tgva-t-flow {
+    fill: none;
+    stroke: var(--color-cream);
+    stroke-width: 2.6;
+    stroke-linecap: round;
+    stroke-dasharray: 2 13;
+    opacity: 0;
+    animation:
+      tgva-t-flow 0.85s linear 1.7s infinite,
+      tgva-t-fade 0.6s ease-out 1.7s forwards;
+  }
+
+  .tgva-t-node {
+    transform-box: fill-box;
+    transform-origin: center;
+    opacity: 0;
+    animation: tgva-t-pop 0.42s var(--ease-out-soft) forwards;
+  }
+
+  .tgva-t-from {
+    animation-delay: 0.14s;
+  }
+
+  .tgva-t-to {
+    animation-delay: 1.45s;
+  }
+
+  .tgva-t-dot {
+    fill: var(--color-gold);
+  }
+
+  .tgva-t-ring {
+    fill: none;
+    stroke: var(--color-gold);
+    stroke-width: 1.6;
+  }
+
+  .tgva-t-ring-soft {
+    fill: none;
+    stroke: rgba(216, 166, 87, 0.4);
+    stroke-width: 1.4;
+  }
+
+  .tgva-t-ping {
+    fill: none;
+    stroke: var(--color-gold);
+    stroke-width: 1.6;
+    transform-box: fill-box;
+    transform-origin: center;
+    opacity: 0;
+    animation: tgva-t-ping 1.3s var(--ease-out-soft) 3.55s;
+  }
+
+  .tgva-t-ping-late {
+    animation-delay: 3.85s;
+  }
+
+  .tgva-t-plane {
+    fill: var(--color-cream);
+    animation: tgva-t-touchdown 0.4s ease-in 3.52s forwards;
+  }
+
+  .tgva-t-pin {
+    fill: var(--color-gold);
+    opacity: 0;
+    /* Exponential ease-out, not the overshoot curve this used to carry. It was
+       the only elastic easing in the stylesheet, in a system whose own note
+       says the motion is equipment moving precisely. */
+    animation: tgva-t-drop 0.62s cubic-bezier(0.16, 1, 0.3, 1) 3.64s forwards;
+  }
+
+  .tgva-t-arrived {
+    fill: none;
+    stroke: var(--color-gold);
+    stroke-width: 1.5;
+    transform-box: fill-box;
+    transform-origin: center;
+    opacity: 0;
+    animation: tgva-t-arrived 2.2s var(--ease-out-soft) 4.25s infinite;
+  }
+
+  .tgva-t-arrived-dot {
+    fill: var(--color-gold);
+    opacity: 0;
+    animation: tgva-t-arrived-dot 2.2s var(--ease-out-soft) 4.25s infinite;
+  }
+
+  /* ---- the tear ----
+     The notches are punched with a mask rather than painted: the ticket sits on
+     a blurred scrim, so a circle filled with any flat colour can only ever be a
+     grey blob on top of it. Masking removes the pixels instead, and whatever is
+     behind the ticket shows through — which is what a punched ticket does. */
+  .tgva-ticket-stub {
+    mask:
+      radial-gradient(circle var(--tgva-notch) at 0 100%, transparent 98%, #000 100%),
+      radial-gradient(circle var(--tgva-notch) at 100% 100%, transparent 98%, #000 100%);
+    mask-composite: intersect;
+  }
+
+  .tgva-ticket-body {
+    mask:
+      radial-gradient(circle var(--tgva-notch) at 0 0, transparent 98%, #000 100%),
+      radial-gradient(circle var(--tgva-notch) at 100% 0, transparent 98%, #000 100%);
+    mask-composite: intersect;
+  }
+
+  .tgva-ticket-perf {
+    position: relative;
+    height: 0;
+  }
+
+  .tgva-ticket-perf i {
+    position: absolute;
+    top: -1px;
+    left: 1.4rem;
+    right: 1.4rem;
+    display: block;
+    height: 2px;
+    background: repeating-linear-gradient(
+      90deg,
+      rgba(54, 10, 111, 0.22) 0 7px,
+      transparent 7px 14px
+    );
+    /* Clear the span the tab occupies, so the perforation stops at the tab
+       rather than running under its base. */
+    --tgva-tab: 3.7rem;
+    mask: linear-gradient(
+      90deg,
+      #000 0 calc(50% - var(--tgva-tab)),
+      transparent calc(50% - var(--tgva-tab)) calc(50% + var(--tgva-tab)),
+      #000 calc(50% + var(--tgva-tab))
+    );
+  }
+
+  /* The body pushes up into the stub with the grab bar on it. No shoulders: a
+     flat-white quarter-disc cannot blend into a stub that is a gradient plus a
+     map, and only ever showed as a spike. */
+  .tgva-ticket-perf u {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    translate: -50% 0;
+    display: grid;
+    place-items: center;
+    width: 7rem;
+    height: 1.45rem;
+    border-radius: 0.85rem 0.85rem 0 0;
+    background: var(--color-white);
+  }
+
+  .tgva-ticket-perf u b {
+    width: 2.6rem;
+    height: 4px;
+    border-radius: 4px;
+    background: rgba(48, 22, 97, 0.26);
+  }
+
+  /* ---- boarding-pass fields ---- */
+  .tgva-ticket-body {
+    /* The space above the foot's tear line is the body's own padding, not a
+       margin on the foot: the ticket has no ground, so a margin is a hole. */
+    padding: clamp(1.6rem, 4vw, 2.4rem) clamp(1.5rem, 4vw, 2.4rem) 1.6rem;
+    background: var(--color-white);
+  }
+
+  .tgva-ticket-fields {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+    gap: 1px;
+    margin: 0;
+    border: 1px solid rgba(54, 10, 111, 0.12);
+    border-radius: 6px;
+    overflow: hidden;
+    background: rgba(54, 10, 111, 0.12);
+  }
+
+  .tgva-ticket-field {
+    padding: 0.95rem 1.05rem;
+    background: var(--color-white);
+  }
+
+  .tgva-ticket-field dt {
+    font-family: var(--font-display);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    color: rgba(48, 22, 97, 0.5);
+  }
+
+  .tgva-ticket-field dd {
+    margin: 0.55rem 0 0;
+    font-family: var(--font-mono);
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 1;
+    color: var(--color-route);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tgva-ticket-field dd small {
+    margin-left: 3px;
+    font-size: 0.55em;
+    color: rgba(48, 22, 97, 0.45);
+  }
+
+  /* ---- aircraft on this route ---- */
+  .tgva-ticket-fleet-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin: 2rem 0 0.9rem;
+  }
+
+  .tgva-ticket-fleet-head h4 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    color: rgba(48, 22, 97, 0.55);
+  }
+
+  .tgva-ticket-fleet-head span {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: rgba(48, 22, 97, 0.4);
+  }
+
+  .tgva-ticket-planes {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  /* With the figures gone the card is a name and a picture, so the aircraft
+     sets its height — narrow enough that three of them still read as a list,
+     wide enough that the livery reads at all. */
+  .tgva-ticket-plane {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 13rem);
+    align-items: center;
+    gap: 1.25rem;
+    padding: 0.9rem 1.2rem;
+    border: 1px solid rgba(54, 10, 111, 0.14);
+    border-radius: 6px;
+    background: var(--color-surface);
+  }
+
+  .tgva-ticket-silo {
+    display: block;
+    width: 100%;
+    height: auto;
+    fill: rgba(48, 22, 97, 0.2);
+  }
+
+  .tgva-ticket-plane-name {
+    font-family: var(--font-display);
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: var(--color-route);
+  }
+
+  .tgva-ticket-plane-code {
+    margin-left: 0.55rem;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--color-gold-deep);
+  }
+
+  /* Understated on purpose: the aircraft flew the route, the airline has since
+     stopped flying the type. No alert colour, no fill — a hairline and the same
+     ink the ticket's secondary text already uses. */
+  .tgva-ticket-plane-retired {
+    display: inline-block;
+    margin-left: 0.5rem;
+    padding: 0.1rem 0.4rem;
+    border: 1px solid rgba(54, 10, 111, 0.2);
+    border-radius: 3px;
+    font-family: var(--font-display);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-ink-mute);
+    vertical-align: 1px;
+  }
+
+  .tgva-ticket-plane-none {
+    margin: 0.3rem 0 0;
+    font-size: 12.5px;
+    font-style: italic;
+    color: rgba(48, 22, 97, 0.42);
+  }
+
+  /* ---- foot ---- */
+  .tgva-ticket-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1.1rem clamp(1.5rem, 4vw, 2.4rem) 1.3rem;
+    border-top: 1px dashed rgba(54, 10, 111, 0.2);
+    background: var(--color-white);
+  }
+
+  .tgva-ticket-barcode {
+    display: flex;
+    align-items: flex-end;
+    gap: 2px;
+    height: 2.4rem;
+  }
+
+  .tgva-ticket-barcode i {
+    display: block;
+    border-radius: 1px;
+    background: var(--color-route);
+  }
+
+  .tgva-ticket-tag {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-align: right;
+    color: rgba(48, 22, 97, 0.45);
+  }}
+
+/* Below this the silhouette's 15rem column leaves the figures beside it about
+   four characters wide, so it drops under them at its own size instead. */
+@media (max-width: 34rem) {
+  .tgva-ticket-plane {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.6rem;
+  }
+
+  .tgva-ticket-silo {
+    max-width: 15rem;
+  }
+
+  /* Squeezed between two 38px codes the track was ~130px wide, which drew the
+     aircraft at about 12px. Here the codes share a row and the track takes the
+     full width beneath them, so the flight is drawn at roughly 2.5x. */
+  .tgva-ticket-route {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      "from . to"
+      "track track track";
+    row-gap: 0.85rem;
+  }
+
+  .tgva-ticket-route > b:first-child {
+    grid-area: from;
+  }
+
+  .tgva-ticket-route > b:last-child {
+    grid-area: to;
+  }
+
+  .tgva-ticket-track {
+    grid-area: track;
+  }
+
+  /* Two columns fit here, so the third field used to sit beside an empty cell
+     painted in the grid's hairline colour. It takes the whole row instead. */
+  .tgva-ticket-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tgva-ticket-field:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tgva-t-line {
+    stroke-dashoffset: 0;
+  }
+
+  .tgva-t-node,
+  .tgva-t-pin {
+    opacity: 1;
+  }}
