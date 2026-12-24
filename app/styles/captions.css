@@ -1,0 +1,12 @@
+/* ---------------------------------------------------------------------------
+   Caption cues. The browser draws these, so they arrive with its own styling
+   unless the page says otherwise — which is how a page with a design system
+   ends up with one element in Arial on a black box.
+--------------------------------------------------------------------------- */
+::cue {
+  background: rgba(14, 3, 38, 0.78);
+  color: var(--color-cream);
+  font-family: var(--font-body);
+  font-size: 0.9em;
+  line-height: 1.5;
+}
