@@ -4200,6 +4200,13 @@ select:disabled,
    opens. Reusing it made these cards invisible.
 --------------------------------------------------------------------------- */
 @layer components {
+  /* The fan is sized by the column it sits in, not by the window: the column
+     is 706px at most, and four cards only fan without hiding words at 44rem
+     or more. */
+  .tgva-stack-frame {
+    container-type: inline-size;
+  }
+
   .tgva-stack {
     display: flex;
     justify-content: center;
@@ -4227,6 +4234,14 @@ select:disabled,
 
   .tgva-mission-card + .tgva-mission-card {
     margin-left: -2.6rem;
+  }
+
+  /* Every card but the last has its right edge under the next one: 2.6rem of
+     overlap, and a rem more for the corners the next card's steeper tilt
+     reaches into. The text stops short of it, so the fan hides card, never
+     words. */
+  .tgva-mission-card:not(:last-child) {
+    padding-right: calc(2.6rem + 1rem);
   }
 
   .tgva-mission-card:hover,
@@ -4258,8 +4273,9 @@ select:disabled,
     text-wrap: balance;
   }
 
-  /* Below this the fan has nowhere to fan: the cards stand up in a column. */
-  @media (max-width: 52rem) {
+  /* Below this the fan has nowhere to fan: the cards stand up in a column.
+     That is every phone and tablet, and laptop windows up to about 1400px. */
+  @container (max-width: 43.99rem) {
     .tgva-stack {
       flex-direction: column;
       align-items: center;
@@ -4274,6 +4290,10 @@ select:disabled,
 
     .tgva-mission-card + .tgva-mission-card {
       margin-left: 0;
+    }
+
+    .tgva-mission-card:not(:last-child) {
+      padding-right: 1.375rem;
     }
   }
 }
