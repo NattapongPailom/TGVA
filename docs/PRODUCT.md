@@ -34,7 +34,7 @@ A Thai-identity virtual airline: "Smooth as Silk" carried into the virtual skies
 
 - Stack in place: Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, at `tgva/`. Fonts via `next/font` — Archivo for headings, Sarabun for body (Thai-capable).
 - Site language is **English only**. Thai appears in repository documentation, not in site copy. Sarabun remains for Thai names and terms.
-- Content is separated from markup in `tgva/content/` (`site.ts`, `regions.ts`, `fleet.ts`, `events.ts`). Design work changes layout without rewriting copy, and copy without touching layout.
+- Content is separated from markup in `tgva/content/` (`site.ts`, `regions.ts`, `fleet.ts`, `events.ts`, `partners.ts`). Design work changes layout without rewriting copy, and copy without touching layout.
 - Route data carries real airport coordinates; the world map draws actual great-circle tracks from Bangkok (`lib/world-map.ts`). Adding a destination in `regions.ts` updates map, region card and ticker together.
 - Fleet entries carry real published dimensions used only to draw every aircraft silhouette to one scale. No seat counts, ranges or aircraft totals exist — the team has published none.
 - Video masters are deliberately excluded from Git. The two web-encoded files, `public/video/who-we-are.mp4` and `showreel.mp4` (about 8MB together), are committed and served from Vercel's CDN; at that size no separate streaming service is needed.
@@ -54,18 +54,19 @@ A Thai-identity virtual airline: "Smooth as Silk" carried into the virtual skies
 
 Real, usable:
 - Full route network with IATA codes, real coordinates, flight numbers, aircraft and block times (`content/regions.ts`).
-- Full fleet list, 14+ types across Airbus, Boeing and McDonnell Douglas (`content/fleet.ts`).
+- Full fleet list (`content/fleet.ts`): eight types flown today, Airbus and Boeing, and four retired types, the McDonnell Douglas MD-11 among them, shown under History.
 - The team's own About, Story, Vision, Mission and services copy (`content/site.ts`), transcribed from their document.
 - Live membership form URL.
-- Discord invite: https://discord.gg/cV84VuPEc9 — guild "Thai Airways Virtual.", a non-expiring invite (checked against the Discord API on 2 Nov 2026). It replaced an earlier temporary invite that expired on 27 Oct 2026.
+- Discord is no longer on the site: the owner took it off on 15 Nov 2026, because joining it had become too complicated to send people to (`social` in `content/site.ts`). The invite it used was https://discord.gg/cV84VuPEc9. Do not add it back unless the owner asks.
 - Instagram channel: https://www.instagram.com/if.tgva/
+- Partner airlines: the names, alliances and logos in `content/partners.ts`, from the owner's files.
 - Source media: `_source-media/masters/` (who-we-are, promote video masters) and `_source-media/reference-screenshots/`, including a logo file.
 
 Absent — never fabricate:
 - **Staff names and photos.** Only CEO (Tjb0709) and COO (IFTH-Prichachan) are named. Chief Pilot, HR Director and CMO are vacant. No team photographs exist. Do not invent names and do not fill the slots with stock portraits.
 - **Events.** `content/events.ts` is empty. No event has been announced. The empty state is the truthful state; do not write a sample line-up into the page.
 
-- No member counts, flight-hour totals, testimonials, awards, press or partner names have been supplied.
+- No member counts, flight-hour totals, testimonials, awards or press have been supplied, and no fleet sizes for the partner airlines.
 
 The services copy in `content/site.ts` is the team's current wording and is treated as real copy, not a gap.
 
