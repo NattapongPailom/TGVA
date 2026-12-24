@@ -1,0 +1,106 @@
+/* ---------------------------------------------------------------------------
+   The mission, fanned. Four cards held like a hand of passes; the one under the
+   pointer straightens and lifts out of the fan.
+
+   Named .tgva-mission-card, not .tgva-pass: that name already belongs to the
+   EventAnnouncement boarding pass, which rests at opacity 0 until its scrim
+   opens. Reusing it made these cards invisible.
+--------------------------------------------------------------------------- */
+@layer components {
+  /* The fan is sized by the column it sits in, not by the window: the column
+     is 706px at most, and four cards only fan without hiding words at 44rem
+     or more. */
+  .tgva-stack-frame {
+    container-type: inline-size;
+  }
+
+  .tgva-stack {
+    display: flex;
+    justify-content: center;
+    padding: 0.875rem 0 0.375rem;
+  }
+
+  .tgva-mission-card {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    width: 15.5rem;
+    min-height: 17rem;
+    padding: 1.5rem 1.375rem 1.625rem;
+    border-radius: 14px;
+    background: var(--color-cream);
+    box-shadow:
+      0 22px 46px rgba(30, 6, 64, 0.18),
+      inset 0 0 0 1px rgba(54, 10, 111, 0.12);
+    rotate: var(--tgva-mission-rot);
+    transition:
+      rotate 0.5s var(--ease-out-soft),
+      translate 0.5s var(--ease-out-soft),
+      box-shadow 0.5s var(--ease-out-soft);
+  }
+
+  .tgva-mission-card + .tgva-mission-card {
+    margin-left: -2.6rem;
+  }
+
+  /* Every card but the last has its right edge under the next one: 2.6rem of
+     overlap, and a rem more for the corners the next card's steeper tilt
+     reaches into. The text stops short of it, so the fan hides card, never
+     words. */
+  .tgva-mission-card:not(:last-child) {
+    padding-right: calc(2.6rem + 1rem);
+  }
+
+  .tgva-mission-card:hover,
+  .tgva-mission-card:focus-within {
+    rotate: 0deg;
+    translate: 0 -10px;
+    z-index: 2;
+    box-shadow:
+      0 34px 64px rgba(30, 6, 64, 0.28),
+      inset 0 0 0 1px rgba(216, 166, 87, 0.9);
+  }
+
+  .tgva-mission-card i {
+    display: block;
+    flex: none;
+    width: 0.625rem;
+    height: 0.625rem;
+    rotate: 45deg;
+    background: var(--color-gold);
+  }
+
+  .tgva-mission-card p {
+    font-family: var(--font-display);
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.38;
+    letter-spacing: -0.01em;
+    color: var(--color-brand);
+    text-wrap: balance;
+  }
+
+  /* Below this the fan has nowhere to fan: the cards stand up in a column.
+     That is every phone and tablet, and laptop windows up to about 1400px. */
+  @container (max-width: 43.99rem) {
+    .tgva-stack {
+      flex-direction: column;
+      align-items: center;
+      gap: 0.875rem;
+    }
+
+    .tgva-mission-card {
+      width: min(22rem, 100%);
+      min-height: 0;
+      rotate: 0deg;
+    }
+
+    .tgva-mission-card + .tgva-mission-card {
+      margin-left: 0;
+    }
+
+    .tgva-mission-card:not(:last-child) {
+      padding-right: 1.375rem;
+    }
+  }
+}
