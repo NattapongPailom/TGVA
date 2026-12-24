@@ -5,10 +5,24 @@ import { SiteFooter } from "@/components/layout/SiteFooter";
 import { events } from "@/content/events";
 import { EventsComingSoon } from "@/components/sections/EventsComingSoon";
 
+const description =
+  "Group flights, academy intakes and everything else on the Thai Airways Virtual calendar.";
+
 export const metadata: Metadata = {
   title: "Events",
-  description:
-    "Group flights, academy intakes and everything else on the Thai Airways Virtual calendar.",
+  description,
+  alternates: { canonical: "/events" },
+  /* Spelled out in full: a page's openGraph replaces the layout's rather than
+     merging with it, and without one a shared link to this page showed the
+     home page's title and description. */
+  openGraph: {
+    type: "website",
+    siteName: "TGVA — Thai Airways Virtual",
+    locale: "en_US",
+    url: "/events",
+    title: "Events · TGVA",
+    description,
+  },
 };
 
 /**
