@@ -157,7 +157,7 @@ Two brand colours and one long neutral ramp. Orchid purple carries every structu
 - **Orchid Light** (`#5b2ba8`): eyebrows, small headings inside white blocks, and the secondary diamond in the rule. The readable purple where full brand would over-weight small type.
 - **Orchid Deep** (`#1e0640`): the ceremonial ground. Hero wrapper, fleet stage, ticket stub gradient terminus, destination strip. Whole-viewport surfaces, not accents.
 - **Orchid Abyss** (`#0e0326`): the deepest step, for shadow tinting and the darkest layered ground.
-- **Route Orchid** (`#301661`): the Route Detail stub only. Deliberately lighter than Royal Orchid because the stub sits against white, where the darker brand reads nearly black.
+- **Route Orchid** (`#301661`): the Route Detail ticket (its stub, figures, aircraft name and barcode), the partner strip's names and count, and the bars on the staff passes. A greyer, less saturated orchid than Royal Orchid at almost the same lightness: relative luminance 0.0207 against 0.0215, so it is very slightly darker, not lighter.
 
 ### Secondary
 - **Cabin Gold** (`#d8a657`): light. The focus ring, the nav marker, the primary button's rest state, the beacon pulse, the diamond in the divider, the aircraft in flight. Never a background for body text.
