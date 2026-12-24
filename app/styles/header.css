@@ -1,0 +1,982 @@
+/* ---------------------------------------------------------------------------
+   Site header.
+
+   One slim bar. The links sit in the middle with a gold marker riding the
+   bar's bottom edge under whichever section is in view, the tools sit on the
+   right, and below 68rem the whole lot folds into a sheet that drops out of
+   the bar. The bar's padding and the logo are registered custom properties so
+   the draw-in on scroll animates as one move rather than a jump.
+--------------------------------------------------------------------------- */
+@property --tgva-bar-y {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 1.05rem;
+}
+
+@property --tgva-logo-h {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 48px;
+}
+
+@layer components {
+  .tgva-nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    transition:
+      translate 0.5s cubic-bezier(0.215, 0.61, 0.355, 1),
+      opacity 0.5s cubic-bezier(0.215, 0.61, 0.355, 1);
+  }
+
+  .tgva-nav.is-hidden {
+    translate: 0 -100%;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* The bar has two grounds and swaps between them on the same scroll that
+     draws it in. At rest it is orchid, which is also the hero's ground — so at
+     the top of the page the bar does not sit on the hero, it dissolves into
+     it. Past the compact threshold it turns white and becomes an object of its
+     own, over the white the page has by then scrolled to.
+
+     Every colour in the bar comes from the six properties below, so the swap
+     is one block of values rather than a dark rule beside every light one. */
+  .tgva-nav-body {
+    --tgva-nav-bg: rgba(30, 6, 64, 0.92);
+    --tgva-nav-line: rgba(216, 166, 87, 0.28);
+    --tgva-nav-ink: rgba(247, 243, 238, 0.72);
+    --tgva-nav-ink-hover: var(--color-gold);
+    --tgva-nav-ink-on: var(--color-cream);
+    --tgva-nav-edge: rgba(247, 243, 238, 0.3);
+    --tgva-nav-edge-firm: rgba(247, 243, 238, 0.42);
+    --tgva-nav-sep: rgba(247, 243, 238, 0.2);
+    /* What a hover or a solid control fills with, and what reads on top of it. */
+    --tgva-nav-fill: var(--color-cream);
+    --tgva-nav-fill-ink: var(--color-brand);
+
+    position: relative;
+    background: var(--tgva-nav-bg);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--tgva-nav-line);
+    transition:
+      background-color 0.45s var(--ease-out-soft),
+      border-color 0.45s var(--ease-out-soft);
+  }
+
+  /* The sheet is always white, whichever ground the bar above it is on. At the
+     top of the page it inherited the orchid values, so the Events button in it
+     drew cream on white and all but vanished. */
+  .tgva-nav.is-compact .tgva-nav-body,
+  .tgva-nav-sheet {
+    --tgva-nav-bg: rgba(255, 255, 255, 0.95);
+    --tgva-nav-line: rgba(54, 10, 111, 0.15);
+    --tgva-nav-ink: rgba(54, 10, 111, 0.7);
+    --tgva-nav-ink-hover: var(--color-gold-deep);
+    --tgva-nav-ink-on: var(--color-brand);
+    --tgva-nav-edge: rgba(54, 10, 111, 0.16);
+    --tgva-nav-edge-firm: rgba(54, 10, 111, 0.26);
+    --tgva-nav-sep: rgba(54, 10, 111, 0.14);
+    --tgva-nav-fill: var(--color-brand);
+    --tgva-nav-fill-ink: var(--color-cream);
+  }
+
+  .tgva-nav-bar {
+    --tgva-bar-y: 1.05rem;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    max-width: 1240px;
+    margin-inline: auto;
+    padding: var(--tgva-bar-y) 3rem;
+    transition: --tgva-bar-y 0.45s var(--ease-out-soft);
+  }
+
+  .tgva-nav.is-compact .tgva-nav-bar {
+    --tgva-bar-y: 0.6rem;
+  }
+
+  /* Two marks stacked, cross-faded with the ground. The cream one carries the
+     wordmark and the orchid's petals in cream; the gold outline and the
+     magenta drop are the same pixels in both, so only what would vanish on the
+     orchid ground changes. */
+  /* Sized in px, not rem, and allowed to give way: the mark is a picture, not
+     text, so it should not grow when a reader enlarges their text. At 200%
+     root text a rem-sized mark grew to 334px wide and pushed the menu button
+     off a 390px screen; now the mark keeps its size and, on the narrowest
+     screens, shrinks before any control is pushed out. */
+  .tgva-nav-logo {
+    --tgva-logo-h: 48px;
+    position: relative;
+    flex: 0 1 auto;
+    min-width: 0;
+    display: block;
+    height: var(--tgva-logo-h);
+    transition: --tgva-logo-h 0.45s var(--ease-out-soft);
+  }
+
+  /* As tall as the controls beside it (the 44px burger and calendar on a
+     narrow bar), so the mark grows without making the white bar any deeper. */
+  .tgva-nav.is-compact .tgva-nav-logo {
+    --tgva-logo-h: 44px;
+  }
+
+  .tgva-nav-logo img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: var(--tgva-logo-h);
+    transition: opacity 0.45s var(--ease-out-soft);
+  }
+
+  .tgva-nav-logo img + img {
+    position: absolute;
+    inset: 0;
+  }
+
+  /* The purple mark waits underneath and is uncovered as the bar turns white. */
+  .tgva-nav-logo .tgva-logo-dark { opacity: 0; }
+  .tgva-nav.is-compact .tgva-nav-logo .tgva-logo-light { opacity: 0; }
+  .tgva-nav.is-compact .tgva-nav-logo .tgva-logo-dark { opacity: 1; }
+
+  /* ---- links ---- */
+  .tgva-nav-links {
+    position: relative;
+    align-self: stretch;
+    display: flex;
+    gap: 1.9rem;
+    margin-inline: auto;
+  }
+
+  .tgva-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--tgva-nav-ink);
+    cursor: pointer;
+    transition: color 0.3s var(--ease-out-soft);
+  }
+
+  .tgva-nav-link:hover,
+  .tgva-nav-link[aria-expanded="true"] {
+    color: var(--tgva-nav-ink-hover);
+  }
+
+  .tgva-nav-link.is-active {
+    color: var(--tgva-nav-ink-on);
+  }
+
+  .tgva-nav-chev {
+    width: 0.62rem;
+    height: 0.62rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    transition: rotate 0.35s var(--ease-out-soft);
+  }
+
+  [aria-expanded="true"] > .tgva-nav-chev {
+    rotate: 180deg;
+  }
+
+  /* Measured in the component and slid between the links, so it always sits
+     exactly under the one it marks however the type wraps or scales. */
+  .tgva-nav-marker {
+    position: absolute;
+    left: 0;
+    bottom: calc(-1 * var(--tgva-bar-y) - 1px);
+    height: 3px;
+    width: 0;
+    border-radius: 3px 3px 0 0;
+    background: var(--color-gold);
+    opacity: 0;
+    pointer-events: none;
+    transition:
+      translate 0.5s var(--ease-out-soft),
+      width 0.5s var(--ease-out-soft),
+      opacity 0.3s;
+  }
+
+  .tgva-nav-marker.is-on {
+    opacity: 1;
+  }
+
+  /* ---- Inside TGVA dropdown ----
+     The ::before bridges the gap down from the bar, so the pointer can reach
+     the panel without crossing dead space and closing it on the way. */
+  .tgva-nav-group {
+    position: relative;
+    display: flex;
+  }
+
+  .tgva-nav-menu {
+    position: absolute;
+    top: calc(100% + var(--tgva-bar-y) + 0.6rem);
+    left: 50%;
+    z-index: 2;
+    width: 23rem;
+    padding: 0.45rem;
+    translate: -50% 8px;
+    opacity: 0;
+    visibility: hidden;
+    background: var(--color-white);
+    border: 1px solid rgba(54, 10, 111, 0.1);
+    border-radius: 12px;
+    box-shadow: 0 24px 60px rgba(30, 6, 64, 0.18);
+    transition:
+      opacity 0.25s,
+      translate 0.35s var(--ease-out-soft),
+      visibility 0s 0.35s;
+  }
+
+  .tgva-nav-menu::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 100%;
+    height: calc(var(--tgva-bar-y) + 0.8rem);
+  }
+
+  .tgva-nav-group.is-open .tgva-nav-menu {
+    opacity: 1;
+    visibility: visible;
+    translate: -50% 0;
+    transition-delay: 0s;
+  }
+
+  .tgva-nav-menu-item {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    column-gap: 1.25rem;
+    row-gap: 0.25rem;
+    padding: 0.85rem 1rem;
+    border-radius: 12px;
+    transition: background-color 0.25s;
+  }
+
+  .tgva-nav-menu-item:hover {
+    background: var(--color-surface);
+  }
+
+  .tgva-nav-menu-item b {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--color-brand);
+  }
+
+  .tgva-nav-menu-item small {
+    grid-column: 1;
+    font-size: 12.5px;
+    line-height: 1.4;
+    color: var(--color-ink-mute);
+  }
+
+  .tgva-nav-menu-item.is-active b::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--color-gold);
+  }
+
+  .tgva-nav-arrow {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    width: 1rem;
+    height: 1rem;
+    fill: none;
+    stroke: var(--color-gold-deep);
+    stroke-width: 2;
+    opacity: 0;
+    translate: -6px 0;
+    transition:
+      opacity 0.25s,
+      translate 0.35s var(--ease-out-soft);
+  }
+
+  .tgva-nav-menu-item:hover .tgva-nav-arrow {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  /* ---- tools ---- */
+  .tgva-nav-tools {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+  }
+
+  .tgva-nav-icon {
+    display: grid;
+    place-items: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 50%;
+    color: var(--tgva-nav-ink-on);
+    border: 1px solid var(--tgva-nav-edge);
+    transition:
+      background-color 0.3s,
+      border-color 0.3s,
+      color 0.3s;
+  }
+
+  .tgva-nav-icon:hover {
+    background: var(--tgva-nav-fill);
+    border-color: var(--tgva-nav-fill);
+    color: var(--tgva-nav-fill-ink);
+  }
+
+  .tgva-nav-icon svg {
+    width: 1.05rem;
+    height: 1.05rem;
+    fill: currentColor;
+  }
+
+  /* A wide mark (see SocialIcon): matched to its neighbours by weight, not
+     by box. Its height follows from the 2:1 viewBox. */
+  .tgva-nav-icon svg.is-wide {
+    width: 1.75rem;
+    height: auto;
+  }
+
+  .tgva-nav-sep {
+    width: 1px;
+    height: 1.5rem;
+    margin-inline: 0.3rem;
+    background: var(--tgva-nav-sep);
+  }
+
+  .tgva-nav-events {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    height: 2.65rem;
+    padding: 0 1.05rem;
+    border-radius: 999px;
+    border: 1.5px solid var(--tgva-nav-edge-firm);
+    font-family: var(--font-display);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--tgva-nav-ink-on);
+    transition:
+      background-color 0.3s,
+      border-color 0.3s,
+      color 0.3s;
+  }
+
+  .tgva-nav-events:has(.tgva-nav-count) {
+    padding-right: 0.45rem;
+  }
+
+  .tgva-nav-events:hover {
+    background: var(--tgva-nav-fill);
+    border-color: var(--tgva-nav-fill);
+    color: var(--tgva-nav-fill-ink);
+  }
+
+  .tgva-nav-stroke {
+    width: 1rem;
+    height: 1rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+  }
+
+  .tgva-nav-count {
+    display: grid;
+    place-items: center;
+    min-width: 1.65rem;
+    height: 1.65rem;
+    padding: 0 0.4rem;
+    border-radius: 999px;
+    background: var(--color-gold);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0;
+    color: var(--color-ink);
+  }
+
+  /* The button the dismissed announcement flies home to. */
+  .tgva-nav-events.is-landed {
+    animation: tgva-nav-land 0.9s var(--ease-out-soft);
+  }
+
+  /* ---- recruiting ----
+     While a post is hiring: a status mark the size of the channel icons, in
+     the hiring pass's gold, with its pulsing dot. The bar has no room for the
+     words, so they drop out beneath it on hover and focus, in the dropdown's
+     own card. */
+  .tgva-nav-recruit {
+    --cut: var(--color-brand-deep);
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 50%;
+    border: 1px solid rgba(216, 166, 87, 0.7);
+    background: rgba(216, 166, 87, 0.12);
+    color: var(--tgva-nav-ink-on);
+    transition:
+      background-color 0.3s,
+      border-color 0.3s,
+      color 0.3s;
+  }
+
+  .tgva-nav.is-compact .tgva-nav-recruit {
+    --cut: var(--color-white);
+  }
+
+  /* Below this the bar's links run out of room and wrap. The Staff entry in
+     the Inside TGVA menu still carries the status there. */
+  @media (max-width: 78rem) {
+    .tgva-nav-recruit {
+      display: none;
+    }
+  }
+
+  .tgva-nav-recruit:hover,
+  .tgva-nav-recruit:focus-visible {
+    background: var(--color-gold);
+    border-color: var(--color-gold);
+    color: var(--color-ink);
+  }
+
+  .tgva-nav-recruit-icon {
+    width: 1.15rem;
+    height: 1.15rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .tgva-nav-recruit-icon .is-plus {
+    stroke: var(--color-gold);
+    transition: stroke 0.3s;
+  }
+
+  .tgva-nav.is-compact .tgva-nav-recruit-icon .is-plus,
+  .tgva-nav-recruit:hover .tgva-nav-recruit-icon .is-plus,
+  .tgva-nav-recruit:focus-visible .tgva-nav-recruit-icon .is-plus {
+    stroke: var(--color-gold-deep);
+  }
+
+  /* The dot sits on the ring, cut out of it by the bar's own colour. */
+  .tgva-nav-recruit > .tgva-beacon-dot {
+    position: absolute;
+    top: -1px;
+    right: -1px;
+    width: 9px;
+    height: 9px;
+    color: var(--color-gold);
+    box-shadow: 0 0 0 2px var(--cut);
+  }
+
+  .tgva-nav-recruit-card {
+    position: absolute;
+    top: calc(100% + 0.9rem);
+    right: -0.75rem;
+    display: grid;
+    width: 15.5rem;
+    gap: 0.3rem;
+    padding: 0.95rem 1.1rem 1.05rem;
+    border-radius: 12px;
+    background: var(--color-white);
+    box-shadow: 0 24px 60px rgba(30, 6, 64, 0.18);
+    text-align: left;
+    opacity: 0;
+    visibility: hidden;
+    translate: 0 -6px;
+    transition:
+      opacity 0.25s,
+      translate 0.35s var(--ease-out-soft),
+      visibility 0s 0.35s;
+  }
+
+  /* Bridges the gap down from the button, so the pointer never crosses dead
+     space on its way to the card. */
+  .tgva-nav-recruit-card::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: -0.9rem;
+    height: 0.9rem;
+  }
+
+  .tgva-nav-recruit:hover .tgva-nav-recruit-card,
+  .tgva-nav-recruit:focus-visible .tgva-nav-recruit-card {
+    opacity: 1;
+    visibility: visible;
+    translate: 0 0;
+    transition-delay: 0s;
+  }
+
+  .tgva-nav-recruit-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-display);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--color-gold-deep);
+  }
+
+  .tgva-nav-recruit-label .tgva-beacon-dot {
+    width: 7px;
+    height: 7px;
+    color: var(--color-gold);
+  }
+
+  .tgva-nav-recruit-card b {
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1.25;
+    color: var(--color-brand);
+  }
+
+  .tgva-nav-recruit-card small {
+    font-size: 12.5px;
+    color: var(--color-ink-mute);
+  }
+
+  /* Beside "Staff" in the dropdown and the sheet. */
+  .tgva-nav-recruit-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 9px 3px 7px;
+    border-radius: 999px;
+    background: rgba(216, 166, 87, 0.16);
+    box-shadow: inset 0 0 0 1px rgba(143, 98, 19, 0.35);
+    font-family: var(--font-display);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--color-gold-deep);
+  }
+
+  .tgva-nav-recruit-tag .tgva-beacon-dot {
+    width: 5px;
+    height: 5px;
+    color: var(--color-gold);
+  }
+
+  .tgva-nav-burger {
+    position: relative;
+  }
+
+  .tgva-nav-burger > .tgva-nav-burger-dot {
+    position: absolute;
+    top: 1px;
+    right: 1px;
+    width: 9px;
+    height: 9px;
+    color: var(--color-gold);
+  }
+
+  /* ---- the narrow bar ---- */
+  .tgva-nav-mini,
+  .tgva-nav-burger,
+  .tgva-nav-sheet,
+  .tgva-nav-scrim {
+    display: none;
+  }
+
+  .tgva-nav-mini {
+    position: relative;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    flex: none;
+    margin-left: auto;
+    border-radius: 50%;
+    border: 1px solid var(--tgva-nav-edge);
+    color: var(--tgva-nav-ink-on);
+    transition:
+      border-color 0.3s,
+      color 0.3s,
+      scale 0.3s var(--ease-out-soft);
+  }
+
+  .tgva-nav-mini .tgva-nav-stroke {
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+
+  .tgva-nav-mini .tgva-nav-count {
+    position: absolute;
+    top: -0.3rem;
+    right: -0.3rem;
+    min-width: 1.3rem;
+    height: 1.3rem;
+    font-size: 11px;
+  }
+
+  .tgva-nav-burger {
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    flex: none;
+    border-radius: 50%;
+    background: var(--tgva-nav-fill);
+    color: var(--tgva-nav-fill-ink);
+    transition:
+      background-color 0.3s,
+      color 0.3s,
+      scale 0.3s var(--ease-out-soft);
+  }
+
+  .tgva-nav-burger:hover,
+  .tgva-nav-burger:focus-visible {
+    scale: 1.06;
+  }
+
+  .tgva-nav-burger:active {
+    scale: 0.94;
+  }
+
+  .tgva-nav-mini:hover,
+  .tgva-nav-mini:focus-visible {
+    border-color: var(--color-gold);
+    color: var(--color-gold);
+  }
+
+  .tgva-nav-mini:active {
+    scale: 0.94;
+  }
+
+  .tgva-nav-burger span {
+    display: grid;
+    gap: 5px;
+  }
+
+  .tgva-nav-burger i {
+    display: block;
+    width: 1.1rem;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    transition:
+      translate 0.4s var(--ease-out-soft),
+      rotate 0.4s var(--ease-out-soft);
+  }
+
+  .tgva-nav.is-menu .tgva-nav-burger i:first-child {
+    translate: 0 3.5px;
+    rotate: 45deg;
+  }
+
+  .tgva-nav.is-menu .tgva-nav-burger i:last-child {
+    translate: 0 -3.5px;
+    rotate: -45deg;
+  }
+
+  .tgva-nav-scrim {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    /* `dvh`, not `vh`: on a phone `100vh` is the chrome-retracted height, so
+       the scrim was taller than the area it is covering. */
+    height: 100dvh;
+    background: rgba(21, 14, 34, 0.45);
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.4s,
+      visibility 0s 0.4s;
+  }
+
+  .tgva-nav.is-menu .tgva-nav-scrim {
+    opacity: 1;
+    visibility: visible;
+    transition-delay: 0s;
+  }
+
+  /* Drops out of the bar: the clip opens downwards and the rows follow it in,
+     a beat apart. */
+  .tgva-nav-sheet {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    max-height: calc(100svh - var(--tgva-nav-h, 4.5rem));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--color-white);
+    border-bottom: 1px solid rgba(54, 10, 111, 0.12);
+    box-shadow: 0 30px 60px rgba(21, 14, 34, 0.18);
+    clip-path: inset(0 0 100% 0);
+    visibility: hidden;
+    transition:
+      clip-path 0.6s cubic-bezier(0.7, 0, 0.2, 1),
+      visibility 0s 0.6s;
+  }
+
+  .tgva-nav.is-menu .tgva-nav-sheet {
+    clip-path: inset(0 0 0 0);
+    visibility: visible;
+    transition-delay: 0s;
+  }
+
+  .tgva-nav-sheet-in {
+    display: grid;
+    padding: 0.5rem 1.25rem 1.5rem;
+  }
+
+  .tgva-nav-row {
+    opacity: 0;
+    translate: 0 -12px;
+    transition:
+      opacity 0.3s,
+      translate 0.4s var(--ease-out-soft);
+  }
+
+  .tgva-nav.is-menu .tgva-nav-row {
+    opacity: 1;
+    translate: 0 0;
+    transition:
+      opacity 0.45s,
+      translate 0.55s var(--ease-out-soft);
+    transition-delay: calc(140ms + var(--i) * 45ms);
+  }
+
+  .tgva-nav-sheet-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.95rem 0;
+    border-bottom: 1px solid rgba(54, 10, 111, 0.08);
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--color-ink-mute);
+    transition: color 0.3s;
+  }
+
+  .tgva-nav-sheet-link.is-sub {
+    padding-left: 1rem;
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  .tgva-nav-sheet-link.is-active {
+    color: var(--color-brand);
+  }
+
+  /* A row answers a finger the way the desktop links answer a pointer: it
+     steps toward the reader and its dot arrives. `translate` rather than
+     padding, so nothing below it moves. */
+  .tgva-nav-sheet-link {
+    transition:
+      color 0.3s var(--ease-out-soft),
+      translate 0.35s var(--ease-out-soft);
+  }
+
+  .tgva-nav-sheet-link:hover,
+  .tgva-nav-sheet-link:focus-visible {
+    color: var(--color-brand);
+    translate: 6px 0;
+  }
+
+  .tgva-nav-sheet-link:active {
+    translate: 3px 0;
+    color: var(--color-gold-deep);
+  }
+
+  .tgva-nav-sheet-link::after {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--color-gold);
+    scale: 0;
+    transition: scale 0.35s var(--ease-out-soft);
+  }
+
+  .tgva-nav-sheet-link.is-active::after,
+  .tgva-nav-sheet-link:hover::after,
+  .tgva-nav-sheet-link:focus-visible::after {
+    scale: 1;
+  }
+
+  .tgva-nav-sheet-group {
+    padding: 1.1rem 0 0.2rem;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    color: var(--color-gold-deep);
+  }
+
+  .tgva-nav-sheet-foot {
+    display: grid;
+    gap: 0.6rem;
+    padding-top: 1.25rem;
+  }
+
+  /* Three channels: side by side where they fit, otherwise two above and the
+     third across the full width below — never squeezed to unreadable pills. */
+  .tgva-nav-sheet-pair {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .tgva-nav-sheet-pair a {
+    flex: 1 1 8.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    height: 2.9rem;
+    border-radius: 999px;
+    border: 1px solid rgba(54, 10, 111, 0.16);
+    font-family: var(--font-display);
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--color-brand);
+    transition:
+      background-color 0.3s var(--ease-out-soft),
+      border-color 0.3s var(--ease-out-soft),
+      color 0.3s var(--ease-out-soft);
+  }
+
+  .tgva-nav-sheet-pair a:hover,
+  .tgva-nav-sheet-pair a:focus-visible {
+    background: var(--color-brand);
+    border-color: var(--color-brand);
+    color: var(--color-cream);
+  }
+
+  .tgva-nav-sheet-pair a:active {
+    background: var(--color-brand-deep);
+    border-color: var(--color-brand-deep);
+  }
+
+  .tgva-nav-sheet-pair svg {
+    width: 1rem;
+    height: 1rem;
+    fill: currentColor;
+  }
+
+  .tgva-nav-sheet-pair svg.is-wide {
+    width: 1.65rem;
+    height: auto;
+  }
+
+  .tgva-nav-sheet-foot .tgva-nav-events {
+    justify-content: center;
+    height: 2.9rem;
+  }
+
+  .tgva-nav-sheet-tagged {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  /* The sheet's recruiting row: the role, under its status, pointing down. */
+  .tgva-nav-recruit-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    row-gap: 0.3rem;
+    min-height: 3.6rem;
+    padding: 0.8rem 1.1rem;
+    border-radius: 14px;
+    background: rgba(216, 166, 87, 0.1);
+    box-shadow: inset 0 0 0 1px rgba(216, 166, 87, 0.6);
+    transition: background-color 0.3s var(--ease-out-soft);
+  }
+
+  .tgva-nav-recruit-row:hover,
+  .tgva-nav-recruit-row:focus-visible {
+    background: rgba(216, 166, 87, 0.2);
+  }
+
+  .tgva-nav-recruit-row b {
+    grid-column: 1;
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--color-brand);
+  }
+
+  .tgva-nav-recruit-go {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    background: var(--color-gold);
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--color-ink);
+  }
+}
+
+@keyframes tgva-nav-land {
+  0% {
+    box-shadow: 0 0 0 0 rgba(216, 166, 87, 0);
+  }
+  30% {
+    box-shadow: 0 0 0 10px rgba(216, 166, 87, 0.35);
+    scale: 1.06;
+  }
+  100% {
+    box-shadow: 0 0 0 16px rgba(216, 166, 87, 0);
+    scale: 1;
+  }
+}
+
+@media (max-width: 68rem) {
+  @layer components {
+    .tgva-nav-links,
+    .tgva-nav-tools {
+      display: none;
+    }
+
+    .tgva-nav-mini,
+    .tgva-nav-burger {
+      display: grid;
+    }
+
+    .tgva-nav-sheet,
+    .tgva-nav-scrim {
+      display: block;
+    }
+
+    .tgva-nav-bar {
+      gap: 0.6rem;
+      padding-left: max(1.25rem, env(safe-area-inset-left));
+      padding-right: max(1.25rem, env(safe-area-inset-right));
+    }
+  }
+}
