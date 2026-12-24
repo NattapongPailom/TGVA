@@ -159,7 +159,8 @@ export function makerSummary(maker: Maker) {
   return {
     /** The longest airframe the maker has here — the shape its panel wears. */
     flagship: types.reduce((a, b) => (b.length > a.length ? b : a)),
-    names: types.map((a) => a.name).join("  ·  "),
+    /** Kept as a list, so the panel can hold each name on one line. */
+    names: types.map((a) => a.name),
   };
 }
 

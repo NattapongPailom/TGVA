@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { Fragment, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { makers, makerSummary, retired, typesBy, type Maker } from "@/content/fleet";
 import { AircraftPicture } from "@/components/sections/AircraftPicture";
 import { AircraftSilhouette } from "@/components/sections/AircraftSilhouette";
@@ -422,7 +422,14 @@ export function OurFleet() {
                       {maker.toUpperCase()}
                     </span>
                     <span className="mt-4.5 block font-mono text-[13px] leading-relaxed tracking-[0.04em] text-cream/50">
-                      {s.names}
+                      {/* A name never breaks at its hyphen: "A350-900" split
+                          as "A350-" and "900" on a phone. */}
+                      {s.names.map((name, i) => (
+                        <Fragment key={name}>
+                          {i > 0 ? " · " : null}
+                          <span className="whitespace-nowrap">{name}</span>
+                        </Fragment>
+                      ))}
                     </span>
                   </span>
 
